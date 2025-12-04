@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "O0CRbKXOGBRDJkMzf9GFdBtQlMlxWjkfbfW7d64vzLU=",
+  "Source": "MachineManagementAPI",
+  "BasePath": "_content/MachineManagementAPI",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}
