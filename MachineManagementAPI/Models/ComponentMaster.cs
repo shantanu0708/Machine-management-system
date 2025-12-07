@@ -9,7 +9,7 @@ namespace MachineManagementAPI.Models
         public string ECN { get; set; } = string.Empty;
 
         // Navigation 
-        public CustomerMaster Customer { get; set; } = null!;
-        public ICollection<ComponentOperationMaster> Operations { get; set; } = new List<ComponentOperationMaster>();
+        public CustomerMaster? Customer { get; set; }
+        public ICollection<ComponentOperationMaster>? Operations { get; set; }
     }
 }

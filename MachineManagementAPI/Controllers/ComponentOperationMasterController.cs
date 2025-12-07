@@ -20,8 +20,8 @@ namespace MachineManagementAPI.Controllers
         public async Task<IActionResult> GetAll()
         {
             var list = await _context.ComponentOperationMasters
-                .Include(o => o.Component)
-                .Include(o => o.Machine)
+                .Include(c => c.Component)
+                .Include(c => c.Machine)
                 .ToListAsync();
 
             return Ok(list);
@@ -31,8 +31,8 @@ namespace MachineManagementAPI.Controllers
         public async Task<IActionResult> Get(long id)
         {
             var operation = await _context.ComponentOperationMasters
-                .Include(o => o.Component)
-                .Include(o => o.Machine)
+                .Include(c => c.Component)
+                .Include(c => c.Machine)
                 .FirstOrDefaultAsync(o => o.Id == id);
 
             if (operation == null)
@@ -42,16 +42,21 @@ namespace MachineManagementAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(ComponentOperationMaster model)
+        public async Task<IActionResult> Create([FromBody] ComponentOperationMaster model)
         {
             _context.ComponentOperationMasters.Add(model);
             await _context.SaveChangesAsync();
 
-            return Ok(model);
+            var saved = await _context.ComponentOperationMasters
+                .Include(c => c.Component)
+                .Include(c => c.Machine)
+                .FirstOrDefaultAsync(o => o.Id == model.Id);
+
+            return Ok(saved);
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(long id, ComponentOperationMaster model)
+        public async Task<IActionResult> Update(long id, [FromBody] ComponentOperationMaster model)
         {
             var op = await _context.ComponentOperationMasters.FindAsync(id);
             if (op == null) return NotFound();
@@ -64,7 +69,13 @@ namespace MachineManagementAPI.Controllers
             op.OperationType = model.OperationType;
 
             await _context.SaveChangesAsync();
-            return Ok(op);
+
+            var updated = await _context.ComponentOperationMasters
+                .Include(c => c.Component)
+                .Include(c => c.Machine)
+                .FirstOrDefaultAsync(o => o.Id == id);
+
+            return Ok(updated);
         }
 
         [HttpDelete("{id}")]

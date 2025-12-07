@@ -37,10 +37,12 @@ namespace MachineManagementAPI.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(MachineMaster model)
+        public async Task<IActionResult> Create([FromBody] MachineMaster model)
         {
             _context.MachineMasters.Add(model);
             await _context.SaveChangesAsync();
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
             return Ok(model);
         }
 

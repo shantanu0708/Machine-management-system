@@ -1,3 +1,4 @@
+
 namespace MachineManagementAPI.Models
 {
     public class MachineManufacturer
@@ -6,6 +7,6 @@ namespace MachineManagementAPI.Models
         public string Name { get; set; } = string.Empty;
 
         // Navigation
-        public ICollection<MachineMaster> Machines { get; set; } = new List<MachineMaster>();
+        public ICollection<MachineMaster>? Machines { get; set; }
     }
 }

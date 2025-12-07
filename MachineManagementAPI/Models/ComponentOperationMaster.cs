@@ -1,3 +1,4 @@
+
 namespace MachineManagementAPI.Models
 {
     public class ComponentOperationMaster
@@ -11,7 +12,7 @@ namespace MachineManagementAPI.Models
         public Operation_type OperationType { get; set; }
 
         // Navigation
-        public ComponentMaster Component { get; set; } = null!;
-        public MachineMaster Machine { get; set; } = null!;
+        public ComponentMaster? Component { get; set; }
+        public MachineMaster? Machine { get; set; }
     }
 }

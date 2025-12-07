@@ -12,8 +12,8 @@ namespace MachineManagementAPI.Models
         public long LocationId { get; set; }
 
         // Navigation properties
-        public MachineManufacturer Manufacturer { get; set; } = null!;
-        public LocationMaster Location { get; set; } = null!;
-        public ICollection<ComponentOperationMaster> ComponentOperations { get; set; } = new List<ComponentOperationMaster>();
+        public MachineManufacturer? Manufacturer { get; set; }
+        public LocationMaster? Location { get; set; }
+        public ICollection<ComponentOperationMaster>? ComponentOperations { get; set; }
     }
 }

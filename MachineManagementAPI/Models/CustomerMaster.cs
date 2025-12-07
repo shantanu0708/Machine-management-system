@@ -1,3 +1,4 @@
+
 namespace MachineManagementAPI.Models
 {
     public class CustomerMaster
@@ -6,6 +7,6 @@ namespace MachineManagementAPI.Models
         public string Name { get; set; } = string.Empty;
 
         // Navigation
-        public ICollection<ComponentMaster> Components { get; set; } = new List<ComponentMaster>();
+        public ICollection<ComponentMaster>? Components { get; set; }
     }
 }
